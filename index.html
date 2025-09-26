@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sistema de Previsão de Enchentes — Protótipo Acessível</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- Mapbox GL JS -->
+<link href="https://api.tiles.mapbox.com/mapbox-gl-js/v2.11.0/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.tiles.mapbox.com/mapbox-gl-js/v2.11.0/mapbox-gl.js"></script>
+
+<!-- VLibras -->
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+</head>
+<body>
+<a href="#maincontent" class="skip-link">Pular para o conteúdo principal</a>
+
+<header role="banner" class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="header-text">
+        <h1 id="site-title">Sistema de Previsão de Enchentes</h1>
+        <p id="tagline">Protótipo acessível — informações de enchente, alertas e previsões</p>
+      </div>
+      <div class="accessibility-controls">
+        <h2 class="sr-only">Controles de Acessibilidade</h2>
+        <div class="controls">
+          <button id="btn-contrast" aria-pressed="false" title="Alternar alto contraste">
+            <span class="icon">⚫</span> Alto Contraste
+          </button>
+          <button id="btn-font" aria-pressed="false" title="Aumentar tamanho da fonte">
+            <span class="icon">A</span> Fonte Maior
+          </button>
+          <button id="btn-spacing" aria-pressed="false" title="Aumentar espaçamento">
+            <span class="icon">↔</span> Espaçamento
+          </button>
+          <button id="btn-speak" title="Ler conteúdo em voz alta">
+            <span class="icon">🔊</span> Ler Conteúdo
+          </button>
+          <button id="btn-pause" title="Pausar/retomar leitura" style="display:none;">
+            <span class="icon">⏸️</span> Pausar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="maincontent" role="main" class="container">
+  <div class="grid-layout">
+    
+    <!-- Painel de Previsão -->
+    <section class="card forecast-panel" aria-labelledby="forecast-title">
+      <div class="card-header">
+        <h2 id="forecast-title">📊 Painel de Previsão</h2>
+      </div>
+      <div class="card-content">
+        <p>Insira dados de chuva estimada e nível do rio para ver o risco de enchente.</p>
+        
+        <form id="forecast-form" class="forecast-form" aria-describedby="form-desc">
+          <div id="form-desc" class="sr-only">Formulário de previsão: insira chuva em milímetros por hora, nível do rio em metros e capacidade de drenagem.</div>
+          
+          <div class="form-group">
+            <label for="rain">Chuva estimada (mm/h)</label>
+            <input id="rain" name="rain" type="number" min="0" step="0.1" value="10" required>
+            <span class="input-hint">Valor típico: 0-50 mm/h</span>
+          </div>
+          
+          <div class="form-group">
+            <label for="river">Nível do rio (m)</label>
+            <input id="river" name="river" type="number" min="0" step="0.01" value="2.5" required>
+            <span class="input-hint">Valor típico: 1-5 metros</span>
+          </div>
+          
+          <div class="form-group">
+            <label for="drainage">Capacidade de drenagem: <output id="drainage-value">5</output>/10</label>
+            <input id="drainage" name="drainage" type="range" min="1" max="10" value="5">
+            <span class="input-hint">1 = Baixa capacidade, 10 = Alta capacidade</span>
+          </div>
+          
+          <button type="submit" id="calc" class="btn-primary">Calcular Risco de Enchente</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Mapa e Alertas -->
+    <section class="card map-section" aria-labelledby="map-title">
+      <div class="card-header">
+        <h2 id="map-title">🗺️ Mapa Interativo</h2>
+      </div>
+      <div class="card-content">
+        <div id="map" class="map-container" aria-label="Mapa da região do centro de São Paulo"></div>
+        
+        <div class="alerts-container">
+          <h3>⚠️ Alertas Atuais</h3>
+          <ul id="alerts" class="alerts-list" aria-live="polite" aria-atomic="true">
+            <li class="alert-item alert-info">Nenhum alerta no momento.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Informações Importantes -->
+    <aside class="card importance-section" aria-labelledby="tools-title">
+      <div class="card-header">
+        <h2 id="tools-title">💡 Importância do Sistema</h2>
+      </div>
+      <div class="card-content">
+        <ul class="importance-list">
+          <li>Permite alertar a população sobre riscos iminentes de enchentes</li>
+          <li>Auxilia órgãos públicos e equipes de emergência a se prepararem com antecedência</li>
+          <li>Contribui para a redução de danos materiais e prevenção de acidentes</li>
+          <li>Fornece dados e previsões para planejamento urbano e gestão de recursos hídricos</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer role="contentinfo" class="footer">
+  <div class="container">
+    <p>Protótipo funcional com VLibras e Mapbox integrado. Desenvolvido para acessibilidade seguindo WCAG.</p>
+    <p class="footer-note">Este é um sistema de demonstração para fins educacionais.</p>
+  </div>
+</footer>
+
+<!-- VLibras Widget fixo -->
+<div vw class="enabled">
+  <div vw-access-button class="active" aria-label="Acessibilidade em Libras"></div>
+  <div vw-plugin-wrapper></div>
+</div>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
